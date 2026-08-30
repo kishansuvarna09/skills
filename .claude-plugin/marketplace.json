@@ -1,0 +1,22 @@
+{
+  "name": "kishansuvarna09",
+  "owner": {
+    "name": "Kishan Suvarna",
+    "url": "https://github.com/kishansuvarna09"
+  },
+  "description": "Kishan Suvarna's agent skills, as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "kishan-skills",
+      "source": "./",
+      "description": "Skills for writing that does not read like a model wrote it.",
+      "category": "productivity",
+      "keywords": [
+        "writing",
+        "humanize",
+        "editing",
+        "prose"
+      ]
+    }
+  ]
+}

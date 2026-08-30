@@ -1,0 +1,23 @@
+{
+  "name": "kishan-skills",
+  "version": "0.1.0",
+  "description": "Kishan Suvarna's agent skills. Currently one: humanize, which writes and rewrites prose that reads like a person wrote it, enforced by a checkable slop gate.",
+  "author": {
+    "name": "Kishan Suvarna",
+    "url": "https://github.com/kishansuvarna09"
+  },
+  "homepage": "https://github.com/kishansuvarna09/skills",
+  "repository": "https://github.com/kishansuvarna09/skills",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "humanize",
+    "editing",
+    "prose",
+    "ai-slop",
+    "productivity"
+  ],
+  "skills": [
+    "./skills/humanize"
+  ]
+}
