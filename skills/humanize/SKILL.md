@@ -47,10 +47,10 @@ Write it. Follow the voice rules below.
 `slopcheck.mjs` sits beside this file. It owns every mechanically detectable pattern.
 
 ```bash
-node <this skill's directory>/slopcheck.mjs <file>
+node ${CLAUDE_SKILL_DIR}/slopcheck.mjs <file>
 ```
 
-Use the directory this `SKILL.md` was loaded from. Installed as a plugin, that is `${CLAUDE_PLUGIN_ROOT}/skills/humanize/slopcheck.mjs`. It also reads stdin, so a short draft can be piped rather than saved. For anything longer than a paragraph, write it to a scratch file first so line numbers mean something.
+`${CLAUDE_SKILL_DIR}` is substituted with the directory holding this `SKILL.md`, so the command works whatever the current directory is. It also reads stdin, so a short draft can be piped rather than saved. For anything longer than a paragraph, write it to a scratch file first so line numbers mean something.
 
 Then:
 

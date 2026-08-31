@@ -26,6 +26,7 @@ Pick one route. Both at once leaves every skill installed twice.
 | Skill | Invocation | What it does |
 | --- | --- | --- |
 | [`humanize`](./skills/humanize/SKILL.md) | model or `/humanize` | Writes and rewrites prose that reads like a person wrote it, gated by a checkable slop scanner |
+| [`manager`](./skills/manager/SKILL.md) | `/manager` | Triages a request into a category, gathers the evidence, asks only what the repo cannot answer, and hands off without touching code |
 
 ### humanize
 
@@ -45,8 +46,22 @@ The patterns a regex cannot see (rhythm, list symmetry, document shape) live in 
 Every markdown file in this repo passes its own gate. That is the test that the rules are livable:
 
 ```bash
-node skills/humanize/slopcheck.mjs README.md CLAUDE.md skills/humanize/*.md
+node skills/humanize/slopcheck.mjs README.md CLAUDE.md skills/*/*.md
 ```
+
+### manager
+
+`/manager` is the front door. It reads a request, works out whether it is a bug, a feature, an enhancement, a doc update, or a question, and hands off. It writes no code: `Edit` and `NotebookEdit` are removed from the tool pool by its frontmatter, so the restriction is mechanical rather than a promise.
+
+The output is a brief, checked by [`briefcheck.mjs`](./skills/manager/briefcheck.mjs):
+
+```bash
+node skills/manager/briefcheck.mjs brief.md
+```
+
+Two of its rules carry the weight. `QUESTION-UNCHECKED` fails any question that does not name what was read or searched in the repo first, so the skill cannot ask you something the code already answers. `TOPIC-DUPLICATE` fails a topic asked twice. Together they are why `/manager` gathers evidence before it opens its mouth.
+
+`unclear` is one of the six categories on purpose. A request that evidence and one round of questions cannot settle gets reported as unsettled, rather than guessed at.
 
 ## License
 

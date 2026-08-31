@@ -9,7 +9,7 @@
     {
       "name": "kishan-skills",
       "source": "./",
-      "description": "Skills for writing that does not read like a model wrote it.",
+      "description": "Skills for writing that does not read like a model wrote it, and for triaging work before any of it starts.",
       "category": "productivity",
       "keywords": [
         "writing",

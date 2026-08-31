@@ -10,6 +10,8 @@ Adding a skill means three edits, and a skill is not finished until all three ar
 2. A row in the top-level `README.md` table, with the skill name linked to its `SKILL.md`
 3. An entry in `.claude-plugin/plugin.json`'s `skills` array
 
+A skill that `manager` should be able to hand off to needs two more, or the router will keep saying no skill exists: a row in the routing table in `skills/manager/SKILL.md`, and the skill's name in the `ROUTES` list in `skills/manager/briefcheck.mjs`.
+
 `.claude-plugin/marketplace.json` makes this repo its own single-plugin marketplace, which is how it installs without being in Claude Code's official catalogue. After touching either manifest, run `claude plugin validate . --strict`.
 
 ## Invocation
@@ -34,7 +36,7 @@ No em dashes anywhere in this repo, including code comments and commit messages.
 Every markdown file here passes the `humanize` gate:
 
 ```bash
-node skills/humanize/slopcheck.mjs README.md CLAUDE.md skills/humanize/*.md
+node skills/humanize/slopcheck.mjs README.md CLAUDE.md skills/*/*.md
 ```
 
 This is a real constraint, not decoration. A skill that tells other people how to write has to survive its own rules, and running it on this repo is how the rules stay honest about false positives.
